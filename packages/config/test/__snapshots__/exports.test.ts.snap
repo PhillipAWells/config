@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`public exports > matches the recorded names 1`] = `
+{
+  ".": [
+    "ConfigError",
+    "ConfigManager",
+    "ConfigNotRegisteredError",
+    "ConfigNotSetError",
+    "ConfigProviderError",
+    "ConfigRegistrationError",
+    "ConfigValidationError",
+    "RegisterConfigSchema",
+    "Secret",
+    "globalConfig",
+  ],
+  "./env": [
+    "EnvProvider",
+  ],
+  "./json": [
+    "JsonProvider",
+  ],
+}
+`;

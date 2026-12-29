@@ -1,0 +1,7 @@
+{
+	"useTabs": true,
+	"singleQuote": true,
+	"printWidth": 140,
+	"trailingComma": "all",
+	"overrides": [{ "files": ["package.json", "*.yml", "*.md"], "options": { "useTabs": false } }]
+}

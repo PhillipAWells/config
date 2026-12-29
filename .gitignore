@@ -33,4 +33,7 @@ coverage/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Rust build output
+target/
 # <<< baseline

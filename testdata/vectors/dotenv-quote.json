@@ -1,0 +1,12 @@
+{
+	"cases": [
+		{"name":"empty","value":"","quoted":"\"\""},
+		{"name":"plain","value":"abc","quoted":"\"abc\""},
+		{"name":"spaces at the ends","value":"  a  ","quoted":"\"  a  \""},
+		{"name":"hash","value":"a # b","quoted":"\"a # b\""},
+		{"name":"double quotes","value":"a \"b\"","quoted":"\"a \\\"b\\\"\""},
+		{"name":"backslash","value":"dir\\sub","quoted":"\"dir\\\\sub\""},
+		{"name":"backslash before a quote","value":"\\\"","quoted":"\"\\\\\\\"\""},
+		{"name":"single quote","value":"it's","quoted":"\"it's\""}
+	]
+}

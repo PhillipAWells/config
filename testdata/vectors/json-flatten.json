@@ -1,0 +1,19 @@
+{
+	"cases": [
+		{"name":"empty object","input":"{}","result":{}},
+		{"name":"top level scalars","input":"{\"A\":\"x\",\"B\":2,\"C\":1.5,\"D\":true,\"E\":null}","result":{"A":{"type":"string","value":"x"},"B":{"type":"int","value":"2"},"C":{"type":"float","value":"1.5"},"D":{"type":"bool","value":true},"E":{"type":"null"}}},
+		{"name":"one level of sections","input":"{\"DB\":{\"HOST\":\"h\",\"PORT\":5432}}","result":{"DB_HOST":{"type":"string","value":"h"},"DB_PORT":{"type":"int","value":"5432"}}},
+		{"name":"third level objects are dropped","input":"{\"APP\":{\"HOST\":\"h\",\"DEEP\":{\"X\":1}}}","result":{"APP_HOST":{"type":"string","value":"h"}}},
+		{"name":"lists","input":"{\"A\":[\"a\"],\"S\":{\"B\":[1,2],\"C\":[]}}","result":{"A":{"type":"string_list","value":["a"]},"S_B":{"type":"int_list","value":["1","2"]},"S_C":{"type":"string_list","value":[]}}},
+		{"name":"mixed and nested lists are dropped","input":"{\"A\":[1,\"a\"],\"B\":[[1]],\"C\":[{\"x\":1}],\"D\":[null],\"E\":1}","result":{"E":{"type":"int","value":"1"}}},
+		{"name":"numeric text stays text","input":"{\"A\":\"007\"}","result":{"A":{"type":"string","value":"007"}}},
+		{"name":"byte order mark","input":"﻿{\"A\":1}","result":{"A":{"type":"int","value":"1"}}},
+		{"name":"unsafe integer","input":"{\"A\":9007199254740993}","result":{"A":{"type":"int","value":"9007199254740993"}},"ts":{"error":"unsafe_integer"}},
+		{"name":"flat key then section field","input":"{\"APP_HOST\":\"a\",\"APP\":{\"HOST\":\"b\"}}","error":"key_collision"},
+		{"name":"section field then flat key","input":"{\"APP\":{\"HOST\":\"b\"},\"APP_HOST\":\"a\"}","error":"key_collision"},
+		{"name":"root array","input":"[1]","error":"parse"},
+		{"name":"root scalar","input":"\"x\"","error":"parse"},
+		{"name":"syntax error","input":"{\"A\":}","error":"parse"},
+		{"name":"number out of range","input":"{\"A\":1e400}","error":"parse"}
+	]
+}

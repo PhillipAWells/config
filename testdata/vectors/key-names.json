@@ -1,0 +1,18 @@
+{
+	"cases": [
+		{"name":"plain","key":"A","valid":true},
+		{"name":"punctuation","key":"a.b-c/y:z","valid":true},
+		{"name":"zero width no-break space is not whitespace","key":"A\ufeffB","valid":true},
+		{"name":"empty","key":"","valid":false},
+		{"name":"equals sign","key":"A=B","valid":false},
+		{"name":"hash","key":"#A","valid":false},
+		{"name":"space","key":"A B","valid":false},
+		{"name":"leading space","key":" A","valid":false},
+		{"name":"tab","key":"A\tB","valid":false},
+		{"name":"newline","key":"A\nB","valid":false},
+		{"name":"no-break space","key":"A\u00a0B","valid":false},
+		{"name":"nul","key":"A\u0000B","valid":false},
+		{"name":"delete","key":"A\u007fB","valid":false},
+		{"name":"next line","key":"A\u0085B","valid":false}
+	]
+}
