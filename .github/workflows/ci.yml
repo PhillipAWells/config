@@ -1,0 +1,23 @@
+# Managed by baseline. Do not edit.
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: PhillipAWells/baseline/.github/workflows/checks.yml@0c0b2aa42306a46b508838491ebb47c8497055f9 # v0.2.0
+    with:
+      working-directory: .
+      node: true

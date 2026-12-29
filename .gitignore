@@ -1,0 +1,36 @@
+# >>> baseline
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets and logs
+.env*
+!.env.example
+*.log
+
+# git-cliff action output
+git-cliff/
+
+# Node dependencies and output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Nx caches
+.nx/cache/
+.nx/workspace-data/
+
+# Yarn Berry state
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+# <<< baseline
