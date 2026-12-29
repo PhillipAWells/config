@@ -30,3 +30,4 @@ jobs:
       tag: ${{ inputs.tag }}
       working-directory: .
       node: true
+      rust: true

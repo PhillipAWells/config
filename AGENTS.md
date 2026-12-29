@@ -24,6 +24,13 @@
 - Use Yarn Berry only.
 - Support all Node LTS versions that are not end-of-life.
 - Publish only through CI.
+
+### Rust
+
+- Use the latest stable Rust.
+- Format with `rustfmt`.
+- Treat Clippy warnings as errors.
+- Publish nothing to crates.io.
 <!-- <<< baseline -->
 
 ## Project
@@ -31,7 +38,13 @@
 Configuration loading with pluggable providers.
 
 - Check: `sh scripts/check.sh`
+- Layout: the Rust crate is `crates/config`, the npm package `packages/config`.
+- This repository is public: name no private project, host, address or local path in a tracked file.
+- Keep behaviour identical in both languages. Add a case to `testdata/vectors/` for every shared behaviour and follow `testdata/README.md`.
+- Error messages carry key names, provider names and paths, never values.
+- `reference/` is local only and never committed.
 
 ## Read on demand
 
 - `README.md`: before changing installation or usage.
+- `crates/config/SPEC.md`, `packages/config/SPEC.md`: before changing public behaviour.

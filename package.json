@@ -1,0 +1,20 @@
+{
+  "name": "config",
+  "private": true,
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/PhillipAWells",
+  "packageManager": "yarn@4.19.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "nx run-many -t build",
+    "lint": "nx run-many -t lint",
+    "test": "nx run-many -t test",
+    "format": "nx run-many -t format",
+    "format:check": "nx run-many -t format:check"
+  },
+  "devDependencies": {
+    "nx": "^24.2.1"
+  }
+}

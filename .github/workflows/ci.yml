@@ -21,3 +21,4 @@ jobs:
     with:
       working-directory: .
       node: true
+      rust: true

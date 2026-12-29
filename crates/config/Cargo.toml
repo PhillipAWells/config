@@ -1,0 +1,26 @@
+[package]
+name = "pawells-config"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Typed, layered configuration with pluggable providers and a credential store."
+readme = "README.md"
+
+[features]
+# No defaults: nothing beyond the core is compiled unless a feature asks for it.
+env = ["dep:serde_json"]
+json = ["dep:serde_json"]
+global = []
+credentials = ["dep:zeroize"]
+testing = ["credentials"]
+
+[dependencies]
+serde_json = { workspace = true, optional = true }
+thiserror.workspace = true
+zeroize = { workspace = true, features = ["alloc"], optional = true }
+
+[lints]
+workspace = true

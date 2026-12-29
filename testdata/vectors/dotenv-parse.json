@@ -1,0 +1,28 @@
+{
+	"cases": [
+		{"name":"simple pair","input":"A=1","result":{"A":"1"}},
+		{"name":"comment and blank lines","input":"# note\n\n   # indented\nA=1\n","result":{"A":"1"}},
+		{"name":"crlf line ends","input":"A=1\r\nB=2\r\n","result":{"A":"1","B":"2"}},
+		{"name":"byte order mark","input":"﻿A=1","result":{"A":"1"}},
+		{"name":"export prefix","input":"export A=1\nexport\tB=2","result":{"A":"1","B":"2"}},
+		{"name":"export without space stays in the key","input":"exportC=3","result":{"exportC":"3"}},
+		{"name":"key and value are trimmed","input":"  A  =  1  ","result":{"A":"1"}},
+		{"name":"split on the first equals sign","input":"A=b=c","result":{"A":"b=c"}},
+		{"name":"lines without equals or key are skipped","input":"novalue\n=1\nA=2","result":{"A":"2"}},
+		{"name":"later duplicate wins","input":"A=1\nA=2","result":{"A":"2"}},
+		{"name":"empty value","input":"A=","result":{"A":""}},
+		{"name":"inline comment after a space","input":"A=1 # c","result":{"A":"1"}},
+		{"name":"inline comment after a tab","input":"A=1\t# c","result":{"A":"1"}},
+		{"name":"hash without whitespace stays","input":"A=a#b","result":{"A":"a#b"}},
+		{"name":"hash at the start stays","input":"A= # c","result":{"A":"# c"}},
+		{"name":"double quotes keep hash and spaces","input":"A=\"  a # b  \"","result":{"A":"  a # b  "}},
+		{"name":"quoted then comment","input":"A=\"x\" # c","result":{"A":"x"}},
+		{"name":"double quote escapes","input":"A=\"say \\\"hi\\\" \\\\ now\"","result":{"A":"say \"hi\" \\ now"}},
+		{"name":"other backslashes stay","input":"A=\"dir\\sub\\n\"","result":{"A":"dir\\sub\\n"}},
+		{"name":"single quotes are literal","input":"A='a \\\" # b'","result":{"A":"a \\\" # b"}},
+		{"name":"text after a closing quote","input":"A=\"a\" b","result":{"A":"\"a\" b"}},
+		{"name":"two quoted runs lose the outer quotes","input":"A=\"a\" \"b\"","result":{"A":"a\" \"b"}},
+		{"name":"lone quote","input":"A=\"","result":{"A":"\""}},
+		{"name":"empty quotes","input":"A=\"\"\nB=''","result":{"A":"","B":""}}
+	]
+}
