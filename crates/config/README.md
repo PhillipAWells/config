@@ -1,16 +1,25 @@
 # pawells-config
 
-Typed, layered configuration with pluggable providers. The TypeScript counterpart is [`@pawells/config`](../../packages/config/README.md).
+Typed, layered configuration with pluggable providers. The TypeScript counterpart is [`@pawells/config`](https://github.com/PhillipAWells/config/blob/main/packages/config/README.md).
 
 ## Installation
 
-The crate is not published to crates.io. Add it by Git tag (this works once the tag exists):
+The crate is published to a public Cargo registry, not to crates.io. Add the registry to your project; it needs no token, in CI either:
 
-```sh
-cargo add pawells-config --git https://github.com/PhillipAWells/config --tag v4.0.0-dev.1 --features env
+```toml
+# .cargo/config.toml
+[registries.pawells]
+index = "sparse+https://cargo-registry.pragma-once.net/"
 ```
 
-Publication to the public registry `cargo-registry.pragma-once.net` is planned; that registry does not exist yet.
+Then add the crate, name the features you need and commit `Cargo.lock`:
+
+```toml
+[dependencies]
+pawells-config = { version = "4.0.0-dev.1", registry = "pawells", features = ["env"] }
+```
+
+`4.0.0-dev.1` is the next dev build and is not published yet. Cargo matches a pre-release only when the requirement names one.
 
 | Feature | Adds |
 |---|---|
