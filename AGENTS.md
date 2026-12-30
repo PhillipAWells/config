@@ -39,6 +39,10 @@ Configuration loading with pluggable providers.
 
 - Check: `sh scripts/check.sh`
 - Layout: the Rust crate is `crates/config`, the npm package `packages/config`.
+- All packages share one version: `[workspace.package] version` in `Cargo.toml` and `version` in each `packages/*/package.json`. Change them together.
+- The crate goes to the `pawells` registry (`.cargo/config.toml`), which builds it from a release tag. A published version is permanent, its metadata and README included.
+- A crate that is published has `publish = ["pawells"]` (inherited from the workspace) and must be listed in `sources.json` of `PhillipAWells/cargo-registry`; any other member sets `publish = false`. Each published crate keeps its own `LICENSE`, and nothing its build needs lies outside its directory.
+- Depend on a crate of another of our repositories by `version` and `registry = "pawells"`, never by `git` or `path`.
 - This repository is public: name no private project, host, address or local path in a tracked file.
 - Keep behaviour identical in both languages. Add a case to `testdata/vectors/` for every shared behaviour and follow `testdata/README.md`.
 - Error messages carry key names, provider names and paths, never values.

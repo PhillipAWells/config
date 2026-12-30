@@ -1,0 +1,3 @@
+# The registry that the crates of this repository are published to.
+[registries.pawells]
+index = "sparse+https://cargo-registry.pragma-once.net/"
