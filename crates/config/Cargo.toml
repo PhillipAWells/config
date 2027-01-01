@@ -8,6 +8,8 @@ publish.workspace = true
 repository.workspace = true
 description = "Typed, layered configuration with pluggable providers and a credential store."
 readme = "README.md"
+# These tests read the shared vectors, which are outside the crate.
+exclude = ["tests/env_vectors.rs", "tests/json_vectors.rs"]
 
 [features]
 # No defaults: nothing beyond the core is compiled unless a feature asks for it.
