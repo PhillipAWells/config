@@ -125,6 +125,7 @@ Put badges under the title, and include only those that apply.
 ## Licensing
 
 - License public repositories `MIT`.
+- Publish a package of a public repository under `Apache-2.0` only when the user asks. Declare it in `.baseline.json` as `"licenses": { "<package directory>": "Apache-2.0" }`, set the same `license` in its `package.json`, and give it its own `LICENSE`. If it has a `NOTICE`, list that in `files`.
 - Mark private repositories `UNLICENSED`, with an "All rights reserved" notice.
 
 ## First commit

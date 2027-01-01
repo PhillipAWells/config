@@ -7,6 +7,8 @@ Type-safe layered configuration with Zod validation, secret redaction and plugga
 
 ## Installation
 
+Version 4.0.0 is not released yet. Once released:
+
 ```sh
 yarn add @pawells/config zod
 ```

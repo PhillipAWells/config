@@ -14,6 +14,9 @@
     "format": "nx run-many -t format",
     "format:check": "nx run-many -t format:check"
   },
+  "resolutions": {
+    "minimatch@npm:11.0.8": "npm:11.0.28"
+  },
   "devDependencies": {
     "nx": "^24.2.1"
   }
