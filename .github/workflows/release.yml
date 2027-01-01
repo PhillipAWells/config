@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    uses: PhillipAWells/baseline/.github/workflows/project-release.yml@0c0b2aa42306a46b508838491ebb47c8497055f9 # v0.2.0
+    uses: PhillipAWells/baseline/.github/workflows/project-release.yml@f9b71acc1721b5a12f03677b4061b072510c00d7 # v0.2.1
     with:
       tag: ${{ inputs.tag }}
       working-directory: .

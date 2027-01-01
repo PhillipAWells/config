@@ -1,8 +1,8 @@
 // Asserts the required package.json fields and the one-version rule. Run by
 // scripts/check.node.sh; --cargo-metadata reads `cargo metadata` output from stdin.
 // Managed by baseline: no dependencies, reads only the project it is in.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { lstatSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -18,6 +18,8 @@ const FUNDING = 'https://github.com/sponsors/PhillipAWells';
 const SCOPE = '@pawells/';
 const SCRIPTS = ['format:check', 'lint', 'build', 'test'];
 const LICENSES = { public: 'MIT', private: 'UNLICENSED' };
+// What .baseline.json `licenses` may declare for a package of a public repository.
+const LICENSE_OVERRIDES = ['Apache-2.0'];
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const problems = new Set();
@@ -55,15 +57,44 @@ function readCargoVersions() {
   }
 }
 
-function checkLicenseAndFunding(file, pkg, config) {
-  if (pkg.license !== LICENSES[config.visibility]) fail(file, 'license');
+// The declared overrides, keyed by the package.json they apply to.
+function readOverrides(config) {
+  const { licenses = {} } = config;
+  if (!isObject(licenses)) {
+    fail('.baseline.json', 'licenses');
+    return new Map();
+  }
+  const entries = Object.entries(licenses);
+  if (entries.length > 0 && config.visibility !== 'public') fail('.baseline.json', 'licenses');
+  for (const [dir, license] of entries) {
+    if (!LICENSE_OVERRIDES.includes(license)) fail('.baseline.json', `licenses.${dir}`);
+  }
+  return new Map(entries.map(([dir, license]) => [`${dir}/package.json`, license]));
+}
+
+// A package under another licence than the repository's carries its own texts.
+// npm always packs LICENSE, but NOTICE only when `files` allows it.
+function checkLicenseFiles(file, pkg) {
+  const stat = (name) => lstatSync(join(root, dirname(file), name), { throwIfNoEntry: false });
+  if (!stat('LICENSE')?.isFile()) fail(file, 'LICENSE missing');
+  const notice = stat('NOTICE');
+  if (!notice) return;
+  if (!notice.isFile()) fail(file, 'NOTICE is not a file');
+  else if (pkg.files !== undefined && !(Array.isArray(pkg.files) && pkg.files.includes('NOTICE'))) {
+    fail(file, 'files must list NOTICE');
+  }
+}
+
+function checkLicenseAndFunding(file, pkg, config, license = LICENSES[config.visibility]) {
+  if (pkg.license !== license) fail(file, 'license');
   if (pkg.funding !== FUNDING) fail(file, 'funding');
 }
 
-function checkPublishable(file, pkg, config) {
+function checkPublishable(file, pkg, config, override) {
   if (!isPublishable(pkg)) return;
   if (typeof pkg.name !== 'string' || !pkg.name.startsWith(SCOPE)) fail(file, 'name');
-  checkLicenseAndFunding(file, pkg, config);
+  checkLicenseAndFunding(file, pkg, config, override);
+  if (override !== undefined) checkLicenseFiles(file, pkg);
   const url = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url;
   if (!namesRepository(url, String(config.repo), { ignoreCase: true })) fail(file, 'repository');
 }
@@ -80,6 +111,7 @@ function checkRoot(pkg, config) {
 
 function check() {
   const config = readConfig();
+  const overrides = config ? readOverrides(config) : new Map();
   if (config) {
     if (!Object.hasOwn(LICENSES, config.visibility)) fail('.baseline.json', 'visibility');
     if (typeof config.repo !== 'string' || !config.repo.includes('/')) fail('.baseline.json', 'repo');
@@ -91,7 +123,14 @@ function check() {
   if (!configValid || first?.file !== 'package.json') return;
 
   checkRoot(first.pkg, config);
-  for (const { file, pkg } of workspaces) checkPublishable(file, pkg, config);
+  for (const { file, pkg } of workspaces) checkPublishable(file, pkg, config, overrides.get(file));
+  // An entry that applies to nothing is a mistake or left over.
+  const publishable = new Set(workspaces.filter(({ pkg }) => isPublishable(pkg)).map(({ file }) => file));
+  for (const file of overrides.keys()) {
+    if (!publishable.has(file)) {
+      fail('.baseline.json', `licenses.${dirname(file)}: not a publishable workspace package`);
+    }
+  }
   for (const { file, field } of publishProblems(packages, config.visibility)) fail(file, field);
   for (const { file, field } of versionProblems(packages, readCargoVersions())) fail(file, field);
 }
