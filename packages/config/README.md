@@ -7,10 +7,10 @@ Type-safe layered configuration with Zod validation, secret redaction and plugga
 
 ## Installation
 
-Version 4.0.0 is not released yet. Once released:
+Only dev builds of 4.0.0 are published so far. Without `@dev` you get an empty placeholder.
 
 ```sh
-yarn add @pawells/config zod
+yarn add @pawells/config@dev zod
 ```
 
 `zod` 4.4.3 or later is a peer dependency. Node 22 or later. ESM only.

@@ -19,7 +19,7 @@ Then add the crate, name the features you need and commit `Cargo.lock`:
 pawells-config = { version = "4.0.0-dev.1", registry = "pawells", features = ["env"] }
 ```
 
-`4.0.0-dev.1` is the next dev build and is not published yet. Cargo matches a pre-release only when the requirement names one.
+The requirement accepts later dev builds and releases of the same major version too. Cargo matches a pre-release only when the requirement names one.
 
 | Feature | Adds |
 |---|---|

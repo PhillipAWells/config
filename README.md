@@ -7,7 +7,7 @@ Configuration loading with pluggable providers.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/PhillipAWells)](https://github.com/sponsors/PhillipAWells)
 
-Not released yet.
+There is no stable release of 4.0.0 yet, only dev builds.
 
 | Package | Description |
 | --- | --- |
@@ -18,13 +18,13 @@ Both share the behaviour recorded in [`testdata/vectors`](./testdata/README.md).
 
 ## Installation
 
-Once released:
+Install the dev build. Without `@dev` you get an empty placeholder until the first release.
 
 ```sh
-yarn add @pawells/config zod
+yarn add @pawells/config@dev zod
 ```
 
-The crate will be in the `pawells` Cargo registry; its [README](./crates/config/README.md#installation) shows how to depend on it.
+The crate is in the `pawells` Cargo registry; its [README](./crates/config/README.md#installation) shows how to depend on it.
 
 ## Usage
 
